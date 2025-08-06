@@ -61,4 +61,42 @@ Advantage:
 
         we can do with zy
 
-    BPE Algorithm : exactly are rule1 and rule2
+BPE Algorithm : exactly are rule1 and rule2
+    - Example: { old 7, older 3, finest 9, lowest 4 }
+        1. Preprocessing : augment additional end token "</w>" 
+            { old "</w>" 7, older "</w>" 3, finest "</w>" 9, lowest "</w>" 4 }
+            root words still not captured
+        2. split words in character and count frequency : table shown in table
+        3. we will do byte pair coding: we will merge and same iteration again and again as we have seen compression above
+            - es appear many times 13 times
+            - when we add es we subtract from : (e and s frequency - es frequency)
+            - we continously do that
+            - now we will see second iteration "est" is another byte bair token
+                - est comes 13 times now substract : freq(es) - freq(est)
+            - now we look "</w>" token which is "est</w>" which is 13 times
+
+            Why we add "</w>" : it helps us estimate highest pair : it shows root representation
+
+            Condition:
+                - Now we will do ol and d because it appear multiple times in 
+                - f i n appear same way but it appear one time in vocab so we will not merge them
+                - old <w> does not appear many times so we will not merge them
+        - we do until we reach final table it is for training models
+
+        Stopping Crieteria:
+            - token count or number of iterations we are not covering stopping criteria
+        Advantage:
+            - its better than word level encoding it solves out of vocabloury problem
+            - solve the problem : 
+                - root words meanings are captured
+                - gives vocab size which is managable
+                - used in GPT2- and GPT3
+        We use tiktoken library to implement
+            - pretty popular in Github
+            - method: get_encoding("gpt2")
+            - here is <endoftext> things are going
+            - look someunknownplace --> byte pair encoding can manage this can somehow encode this
+            - english language has 170,000 to 200,000 words
+            - for unknown words we do not have special character |unk| because character level and subword encoding 
+            
+            
